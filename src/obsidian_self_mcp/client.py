@@ -102,7 +102,7 @@ class ObsidianVaultClient:
         resp.raise_for_status()
         for row in resp.json().get("rows", []):
             doc = row.get("doc", {})
-            if doc.get("type") in ("plain", "newnote") and "children" in doc:
+            if doc.get("type") in ("plain", "newnote") and "children" in doc and not doc.get("deleted"):
                 docs.append(doc)
 
         # Range 2: docs after "h:~" (after all chunks)
@@ -116,7 +116,7 @@ class ObsidianVaultClient:
         resp.raise_for_status()
         for row in resp.json().get("rows", []):
             doc = row.get("doc", {})
-            if doc.get("type") in ("plain", "newnote") and "children" in doc:
+            if doc.get("type") in ("plain", "newnote") and "children" in doc and not doc.get("deleted"):
                 docs.append(doc)
 
         return docs
